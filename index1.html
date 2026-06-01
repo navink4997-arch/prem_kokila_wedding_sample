@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Prem & Kokila</title>
+    <!-- Tailwind CSS for layout structure -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+        body {
+            font-family: 'Playfair Display', Georgia, serif;
+            background-color: #0d1b2a;
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero Landing Container (Mimicking the video layout) */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            /* Deep oil-painting texture blue background from video */
+            background: linear-gradient(to bottom, #112543 0%, #081221 100%);
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        /* The Gopuram image layered dynamically over the background */
+        .gopuram-bg {
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            height: 65vh;
+            background: url('gopuram.png') no-repeat bottom center;
+            background-size: contain;
+            /* Placed in front of lanterns so lanterns look like they come out from behind it */
+            z-index: 4; 
+            pointer-events: none;
+        }
+
+        /* Lantern Container Layer placed BEHIND the Gopuram structure */
+        .lantern-field {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2; /* Sits behind text and Gopuram foreground */
+            overflow: hidden;
+        }
+
+        /* Bright Pink/Amber Glowing Lantern Physics from the Video */
+        .lantern {
+            position: absolute;
+            bottom: -80px;
+            /* Matches the pink/magenta watercolor glow of lanterns in 1000022207.png */
+            background: radial-gradient(circle, rgba(255,240,245,1) 0%, rgba(244,143,177,0.85) 40%, rgba(233,30,99,0.6) 70%, rgba(233,30,99,0) 100%);
+            box-shadow: 0 0 25px rgba(244,143,177,0.9), 0 0 45px rgba(233,30,99,0.5);
+            border-radius: 8px 8px 12px 12px; /* Gives a slightly squared lantern look */
+            animation: floatUp linear infinite;
+        }
+
+        /* Smooth upward floating animation with slight horizontal swaying swaying motion */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.6);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            90% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(15deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Invite Details Section Presentation Card Container */
+        .details-card {
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .details-card.reveal {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .couple-frame {
+            border: 6px solid #fef3c7;
+            box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.4);
+            border-radius: 120px 120px 0 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 1. Hero Cover View with Integrated Layers -->
+    <section class="hero-section px-4 py-12">
+        
+        <!-- Lantern Field sits safely inside the hero container behind components -->
+        <div class="lantern-field" id="lantern-container"></div>
+
+        <div class="relative z-10 space-y-2 mt-4">
+            <span class="tracking-[0.3em] text-xs uppercase text-amber-400 font-sans block">Wedding Invitation</span>
+            <div class="w-12 h-[1px] bg-amber-400 mx-auto"></div>
+        </div>
+
+        <!-- Typography overlaying the lantern animations safely -->
+        <div class="relative z-10 my-auto">
+            <h1 class="text-4xl md:text-6xl font-light tracking-widest text-white uppercase leading-relaxed" style="font-family: 'Cinzel', serif;">
+                Prem <br>
+                <span class="text-xl md:text-2xl block my-1 font-sans italic text-amber-400 lowercase">weds</span> 
+                Kokila
+            </h1>
+            <p class="text-xs md:text-sm italic text-stone-300 mt-4 max-w-sm mx-auto font-light">
+                "Two hearts. One love. A lifetime together."
+            </p>
+        </div>
+
+        <!-- Gopuram foreground placement -->
+        <div class="gopuram-bg"></div>
+
+        <!-- Action Scroll Prompt -->
+        <div class="relative z-10 text-amber-400 text-xs tracking-[0.2em] font-sans animate-bounce cursor-pointer mb-2" onclick="scrollToDetails()">
+            SCROLL TO OPEN ↓
+        </div>
+    </section>
+
+    <!-- 2. Invitation Content Presenter Details Card -->
+    <section id="details-section" class="min-h-screen flex items-center justify-center p-4 relative z-20 bg-[#060b13]">
+        <div class="details-card bg-white text-stone-800 max-w-md w-full rounded-2xl shadow-2xl border-2 border-amber-200/60 p-6 md:p-8 text-center relative my-8">
+            
+            <!-- Embedded Couple Photo Frame from image file 1000022041.jpg -->
+            <div class="w-48 h-64 mx-auto mb-6 couple-frame bg-stone-100">
+                <img src="couple.jpg" alt="Prem & Kokila" class="w-full h-full object-cover object-top">
+            </div>
+
+            <div class="text-amber-700 text-xs tracking-widest uppercase font-sans mb-3 font-semibold">The Wedding Details</div>
+            
+            <!-- Groom Details -->
+            <div class="my-4">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-stone-400 block">Groom</span>
+                <h2 class="text-xl font-bold text-purple-950">P. Prem kumar <span class="text-xs font-sans font-normal text-stone-500 block">B.E, M.B.A.</span></h2>
+                <p class="text-xs text-stone-500">S/o. Mr. A.Palanisamy & Mrs. P.Bama</p>
+            </div>
+
+            <div class="text-amber-500 text-sm my-2">❤</div>
+
+            <!-- Bride Details -->
+            <div class="my-4">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-stone-400 block">Bride</span>
+                <h2 class="text-xl font-bold text-purple-950">R. Kokila <span class="text-xs font-sans font-normal text-stone-500 block">B.Sc.</span></h2>
+                <p class="text-xs text-stone-500">D/o. Theivathiru. V.Ravichandran & Mrs. R.Krishnaveni</p>
+            </div>
+
+            <hr class="my-5 border-stone-200">
+
+            <!-- Timings Card -->
+            <div class="bg-amber-50/80 border border-amber-100/70 p-4 rounded-xl my-4">
+                <p class="font-semibold text-md text-stone-900">Thursday, 18 June 2026</p>
+                <p class="text-[11px] uppercase tracking-wider text-amber-800 font-bold mt-1">MUHURTHAM: 7.35 am to 9.00 am</p>
+            </div>
+
+            <!-- Venue Details -->
+            <div class="my-4 space-y-1">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-stone-400 block">Venue</span>
+                <p class="font-bold text-purple-950 text-md">K.R Vijayalakshmi Mahal,</p>
+                <p class="text-xs text-stone-600 max-w-xs mx-auto">Sellur Palam Station Main road, Madurai.</p>
+            </div>
+
+            <!-- Interactive Action buttons -->
+            <div class="mt-6 space-y-2 pt-2">
+                <a href="https://maps.google.com/?q=K.R+Vijayalakshmi+Mahal+Sellur+Madurai" target="_blank" class="block w-full bg-purple-900 text-white text-xs font-medium py-3 rounded-xl hover:bg-purple-950 transition-all shadow-md tracking-wider uppercase">
+                    🗺️ Open Google Maps Location
+                </a>
+                <a href="tel:9894717053" class="inline-block text-xs text-stone-400 hover:text-stone-700 underline mt-2">
+                    Contact Host: 9894717053
+                </a>
+            </div>
+
+            <p class="text-[10px] italic text-stone-400 mt-6 font-serif">
+                “A happy marriage is a long conversation which always seems too short.”
+            </p>
+        </div>
+    </section>
+
+    <!-- Runtime Engine Script -->
+    <script>
+        // Spawns glowing lanterns behind the Gopuram tower structure layer
+        function spawnLanterns() {
+            const field = document.getElementById('lantern-container');
+            const totalLanterns = 25; // Controls the screen density of floating lanterns
+
+            for (let i = 0; i < totalLanterns; i++) {
+                const lantern = document.createElement('div');
+                lantern.classList.add('lantern');
+                
+                // Generates varying width scales for 3D depth perception look
+                const widthDimension = Math.random() * 26 + 18; 
+                lantern.style.width = `${widthDimension}px`;
+                lantern.style.height = `${widthDimension * 1.4}px`;
+                
+                // Spreads them randomly across horizontal axis 
+                lantern.style.left = `${Math.random() * 100}%`;
+                
+                // Staggers the upward speeds and initial start triggers
+                lantern.style.animationDuration = `${Math.random() * 8 + 8}s`;
+                lantern.style.animationDelay = `${Math.random() * 10}s`;
+                
+                field.appendChild(lantern);
+            }
+        }
+
+        // Monitors scrolling status to smoothly trigger info card display
+        function observeCardTransition() {
+            const card = document.querySelector('.details-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        card.classList.add('reveal');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            observer.observe(document.getElementById('details-section'));
+        }
+
+        function scrollToDetails() {
+            document.getElementById('details-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            spawnLanterns();
+            observeCardTransition();
+        });
+    </script>
+</body>
+</html>
